@@ -20,7 +20,9 @@ Implemented Solution and Data Processing: We implemented a data preprocessing pi
 Results and Discussion:
 
 Random Forest Model Analysis:
-![image](https://github.gatech.edu/cwyatt34/road-safety-prediction/assets/77628/f2f9ac23-7568-4d87-b8d4-9079dcb5c43e)
+
+<img width="618" alt="image" src="https://github.com/user-attachments/assets/568d2fe8-4623-4053-84e5-d80c219ff543" />
+
 Running the Random Forest algorithm yielded a Mean Squared Error of 0.0007 and an R2 score of 0.9876. Our goal for MSE was less than or equal to 0.05, which would indicate that our model has high predictive accuracy, and a goal of greater than or equal to 0.75 and ideally close to 1 for the R2 metric, which would indicate a good fit of the model to the data. Based on our goals, Random Forest performed the best among all of our models. Our MSE score of 0.0007 and R2 value of 0.9876 is likely attributed to our data preprocessing techniques. We handled missing data values with mean and mode imputation and by dropping rows with missing target values to avoid skewing the model's training and predictions Additionally, our selection of Random Forest, a regression algorithm, is most appropriate for data with non-linear relationships and is best for identifying influential factors contributing to crashes, leading to more accurate predictions, a lower MSE, and a higher R2 value.
 
 To further decrease our MSE score moving forward, we aim to directly address outliers by identifying them and imputing them with the mean. Although our R2 value is within our goal, we have to be cautious of potential overfitting, typically associated with a very high R2 score. Our model could have learned the training data too well and thus will likely perform poorly on new unseen data, leading to inaccurate subsequent predictions. We aim to address this through data augmentation, where we will artificially create new samples from the existing data to provide the model with more diverse data to train on.
@@ -28,13 +30,13 @@ To further decrease our MSE score moving forward, we aim to directly address out
 Linear Regression Model Analysis:
 
 
-<img width="618" alt="Screenshot 2025-04-11 at 5 46 45 PM" src="https://github.gatech.edu/cwyatt34/road-safety-prediction/assets/76426/e6353079-d869-4eab-9765-42f9a56e9f09">
+<img width="618" alt="image" src="https://github.com/user-attachments/assets/e567556c-edb2-41d2-a52f-9de66f6bcec2" />
 
 Running the Linear Regression algorithm resulted in a mean squared error (MSE) of 0.0604 and an R² score of -0.0003. The MSE exceeds our target threshold of 0.05 and is higher than that of the Random Forest model, indicating lower predictive accuracy. Additionally, the negative R² score suggests that the model performs worse than a simple mean-based prediction and fails to explain the variance in the data. Given our goals, this model did not perform well. Linear Regression is best used when it is assumed that there is a linear relationship between a continuous dependent variable and one or more independent variables, which may not hold true for our dataset. As a result, underfitting occurs where the model is likely too simplistic to capture the underlying patterns, leading to poor performance across both evaluation metrics and being unable to generalize well. We aim to address this by using a more appropriate model for our dataset. Another change we would make for the future is how we represent/pass in the data for the linear regression model. It would be better to have some square root features for the linear regression model, so it does not over predict on low data points, and under predict on high data points. 
 
 Neural Network Model Analysis:
 
-<img width="622" alt="Screenshot 2025-04-11 at 5 42 41 PM" src="https://github.gatech.edu/cwyatt34/road-safety-prediction/assets/76426/be18b0ff-b58e-47d0-8541-da1beaa69d3f">
+<img width="618" alt="image" src="https://github.com/user-attachments/assets/ce19e01b-10bf-4923-a33a-89073d7a5247" />
 
 
 Running the Neural Networks algorithm yielded a mean squared error (MSE) of 0.0018 and an R² score of 0.9704. These values are within our target thresholds, an MSE less than or equal to 0.05 and an R² score greater than or equal to 0.75, indicating that the model achieved high predictive accuracy and a strong fit to the data. Based on these results, Neural Networks is a highly suitable model for our dataset, but Random Forest proves to be slightly better. Neural Network’s ability to model complex, non-linear relationships allowed it to uncover patterns that simpler models may have missed. Besides our effective data preprocessing techniques and how we handled missing data, the strong performance of this model is a result of Neural Networks ability to learn and adapt to new data making it more robust to overfitting. Similar to Random Forest, to improve the MSE score we can address outliers by identifying them and imputing them with the mean. Additionally, we can experiment with different learning rates, specifically by decreasing the current rate from 0.001 to 0.0005, which may help the model stabilize and more efficiently minimize loss, decreasing the MSE. 
